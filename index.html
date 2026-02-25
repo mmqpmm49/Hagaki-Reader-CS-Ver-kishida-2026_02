@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>はがきリーダーCS版</title>
+<script src="https://unpkg.com/tesseract.js@4/dist/tesseract.min.js"></script>
+<style>
+body { font-family: sans-serif; padding: 20px; }
+button { padding: 10px 20px; font-size: 16px; }
+textarea { width: 100%; height: 200px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h2>はがきリーダー CS版 岸田2026</h2>
+
+<input type="file" id="imageInput" accept="image/*"><br><br>
+<button onclick="readImage()">文字を読み取る</button>
+
+<p id="status"></p>
+<textarea id="result" placeholder="ここに読み取り結果が表示されます"></textarea>
+
+<script>
+function readImage() {
+  const file = document.getElementById('imageInput').files[0];
+  if (!file) {
+    alert("画像を選択してください");
+    return;
+  }
+
+  document.getElementById("status").innerText = "読み取り中...";
+
+  Tesseract.recognize(
+    file,
+    'jpn',
+    { logger: m => console.log(m) }
+  ).then(({ data: { text } }) => {
+    document.getElementById("result").value = text;
+    document.getElementById("status").innerText = "完了";
+  });
+}
+</script>
+
+</body>
+</html>
